@@ -13,10 +13,21 @@ use App\Http\Controllers\Api\Admin\{
     ThemeController, CourseController
 };
 
+
+use App\Http\Controllers\AuthController;
+
 // Default test route
 Route::get('/ping', function () {
     return response()->json(['message' => 'API is working ✅']);
 });
+
+Route::post('/admin/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'user']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+});
+
 
 // ===== Public (frontend) APIs =====
 Route::get('/theme', [ContentController::class, 'theme']);
@@ -30,6 +41,7 @@ Route::get('/events', [ContentController::class, 'events']);
 Route::get('/principal-message', [ContentController::class, 'principalMessage']);
 Route::get('/downloads', [ContentController::class, 'downloads']);
 Route::get('/gallery', [ContentController::class, 'gallery']);
+Route::get('/school-info', [ContentController::class, 'school_info']);
 
 // ===== Admin (CRUD) APIs =====
 Route::prefix('admin')->group(function () {

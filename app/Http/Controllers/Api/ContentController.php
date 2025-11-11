@@ -12,7 +12,8 @@ use App\Models\{
     Event,
     PrincipalMessage,
     Download,
-    Gallery, Course
+    Gallery, Course,
+    SchoolInfo
 };
 use Illuminate\Http\Request;
 
@@ -90,6 +91,12 @@ class ContentController extends Controller
             ->limit($limit)
             ->get();
 
+        return response()->json($data);
+    }
+
+    public function school_info()
+    {
+        $data = SchoolInfo::where('id', 1)->first();
         return response()->json($data);
     }
 
