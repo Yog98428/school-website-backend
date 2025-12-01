@@ -12,5 +12,6 @@ class Download extends Model
         'title',
         'file_url',
         'description',
+        'visibility'
     ];
 }

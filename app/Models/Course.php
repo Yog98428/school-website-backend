@@ -12,6 +12,7 @@ class Course extends Model
         'title',
         'description',
         'bg_picture',
+        'visibility',
         'created',
         'updated'
     ];

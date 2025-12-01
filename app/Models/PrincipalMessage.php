@@ -8,10 +8,5 @@ class PrincipalMessage extends Model
 {
     protected $table = 'principal_messages';
 
-    protected $fillable = [
-        'title',
-        'message',
-        'principal_name',
-        'principal_photo',
-    ];
+    protected $fillable = ['name', 'designation', 'photo', 'message', 'short_message', 'hero_bg', 'visibility'];
 }

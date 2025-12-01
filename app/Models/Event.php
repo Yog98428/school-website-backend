@@ -12,6 +12,10 @@ class Event extends Model
         'title',
         'description',
         'event_date',
+        'event_date_nepali',
+        'event_time',
+        'duration',
+        'photo',
         'location',
     ];
 

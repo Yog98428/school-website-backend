@@ -14,6 +14,7 @@ class Notice extends Model
         'file_url',
         'popup',
         'published_at',
+        'visibility'
     ];
 
     protected $casts = [

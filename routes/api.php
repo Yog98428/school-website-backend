@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\Admin\{
@@ -10,7 +10,15 @@ use App\Http\Controllers\Api\Admin\{
     EventController,
     GalleryController,
     DownloadController,
-    ThemeController, CourseController
+    ThemeController, 
+    CourseController, 
+    CarouselController, 
+    AboutSchoolController,
+    ExecutiveTeamController,
+    AcademicTeamController,
+    SchoolInfoController,
+    ContactMessageController,
+    PrincipalMessageController
 };
 
 
@@ -24,8 +32,9 @@ Route::get('/ping', function () {
 Route::post('/admin/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', [AuthController::class, 'user']);
-    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/admin/user', [AuthController::class, 'user']);
+    Route::post('/admin/logout', [AuthController::class, 'logout']);
+    Route::post('/admin/change-password', [AuthController::class, 'changePassword']);
 });
 
 
@@ -42,6 +51,15 @@ Route::get('/principal-message', [ContentController::class, 'principalMessage'])
 Route::get('/downloads', [ContentController::class, 'downloads']);
 Route::get('/gallery', [ContentController::class, 'gallery']);
 Route::get('/school-info', [ContentController::class, 'school_info']);
+Route::get('/about', [ContentController::class, 'about']);
+Route::get('/executive-teams', [ContentController::class, 'executiveTeams']);
+Route::get('/academic-teams', [ContentController::class, 'academicTeams']);
+Route::get('/events/{id}', [ContentController::class, 'eventDetail']);
+Route::get('/notices/{id}', [ContentController::class, 'noticeDetail']);
+Route::get('/news/{id}', [ContentController::class, 'newsDetail']);
+
+
+Route::post('/contact-message', [ContentController::class, 'contactMessage']);
 
 // ===== Admin (CRUD) APIs =====
 Route::prefix('admin')->group(function () {
@@ -51,6 +69,26 @@ Route::prefix('admin')->group(function () {
     Route::apiResource('events', EventController::class);
     Route::apiResource('gallery', GalleryController::class);
     Route::apiResource('downloads', DownloadController::class);
-    Route::get('themes', [ThemeController::class, 'index']);
-    Route::patch('themes', [ThemeController::class, 'update']);
+    Route::apiResource('courses', CourseController::class);
+    
+    Route::apiResource('executive-teams', ExecutiveTeamController::class);
+    Route::apiResource('academic-teams', AcademicTeamController::class);
+    Route::apiResource('carousel-items', CarouselController::class);
+    
+    Route::get('theme', [ThemeController::class, 'index']);
+    Route::post('theme', [ThemeController::class, 'update']);
+
+    Route::get("/about-school", [AboutSchoolController::class, "index"]);
+    Route::post("/about-school/update", [AboutSchoolController::class, "update"]);
+
+    Route::get('/school-info', [SchoolInfoController::class, 'index']);
+    Route::post('/school-info/update', [SchoolInfoController::class, 'update']);
+
+    Route::get('/contact-messages', [ContactMessageController::class, 'index']);
+    Route::get('/contact-messages/{id}', [ContactMessageController::class, 'show']);
+    Route::post('/contact-messages/{id}/status', [ContactMessageController::class, 'updateStatus']);
+    Route::delete('/contact-messages/{id}', [ContactMessageController::class, 'destroy']);
+
+    Route::get('/principal-message', [PrincipalMessageController::class, 'showData']);
+    Route::post('/principal-message/save', [PrincipalMessageController::class, 'saveData']);
 });

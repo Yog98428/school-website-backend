@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -35,5 +36,34 @@ class AuthController extends Controller
     {
         $request->user()->tokens()->delete();
         return response()->json(['message' => 'Logged out']);
+    }
+
+    // ---------- CHANGE PASSWORD ----------
+    public function changePassword(Request $request)
+    {
+        $request->validate([
+            'current_password'      => 'required',
+            'new_password'          => 'required|min:6|confirmed',
+        ]);
+
+        $user = $request->user();
+
+        // check current password
+        if (!Hash::check($request->current_password, $user->password)) {
+            return response()->json([
+                'message' => 'Current password is incorrect'
+            ], 422);
+        }
+
+        // update password
+        $user->password = Hash::make($request->new_password);
+        $user->save();
+
+        // OPTIONAL: logout all sessions except this one
+        // $request->user()->tokens()->delete();
+
+        return response()->json([
+            'message' => 'Password changed successfully'
+        ]);
     }
 }

@@ -14,6 +14,9 @@ class News extends Model
         'content',
         'image_url',
         'published_at',
+        'visibility',
+        'is_trending',
+        'is_featured',
     ];
 
     protected $casts = [
